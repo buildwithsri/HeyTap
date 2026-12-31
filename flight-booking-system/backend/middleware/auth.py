@@ -19,7 +19,8 @@ def identity():
         session.permanent = True
         session["guest"] = "guest-" + secrets.token_hex(16)
         session["csrf"] = secrets.token_urlsafe(32)
-    return session["guest"]
+    account = current_app.extensions.get("customer_identity")
+    return (account and account()) or session["guest"]
 
 
 def csrf():

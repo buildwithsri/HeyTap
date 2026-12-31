@@ -2,7 +2,7 @@
 export const demo = document.querySelector('meta[name="flight-mode"]')?.content !== 'api'
 const base='/api/admin/'
 let csrf=document.querySelector('meta[name="csrf-token"]')?.content
-async function request(path,method='GET',body,prefix=base,refresh=true){
+export async function request(path,method='GET',body,prefix=base,refresh=true){
   const headers={Accept:'application/json'}
   if(method!=='GET'){
     if(!csrf) throw Error('Missing CSRF token. Reload the page.')
@@ -14,6 +14,9 @@ async function request(path,method='GET',body,prefix=base,refresh=true){
   const result=await response.json()
   // Another tab can rotate the CSRF token on sign-in. Only retry a request
   // that the server explicitly rejected before processing the write.
+  if(document.querySelector('meta[name="heytap-unified"]') && result.error?.code==='csrf'){
+    throw Error('Your session changed. Reload before continuing.')
+  }
   if(refresh&&response.status===403&&result.error?.code==='csrf'){
     await request('session','GET',undefined,'/api/',false)
     return request(path,method,body,prefix,false)
@@ -35,7 +38,7 @@ export async function write(resource,id,data){
 export const session=(action,data)=>demo?sessionStorage.setItem('ht.preview.logout',String(action==='logout')):request(action,'POST',data)
 export const exportURL=(name,filters)=>base+'export/'+name+'.csv?'+new URLSearchParams(filters)
 
-const customer=(path,method,data)=>request(path,method,data,'/api/')
+export const customer=(path,method,data)=>request(path,method,data,'/api/')
 export async function catalogue(){
   if(!demo)return customer('flights')
   const fixtures=await import('./modules/flights/demo.js')

@@ -1,6 +1,6 @@
 from uuid import uuid4
 import hashlib, hmac, secrets
-from backend.models.validation import clean_text, valid_email, timestamp
+from ..models.validation import clean_text, valid_email, timestamp
 
 class AuthService:
     def __init__(self, store, admin_email=''): self.store, self.admin_email = store, admin_email

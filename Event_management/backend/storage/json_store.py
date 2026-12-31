@@ -38,6 +38,12 @@ class JSONStore:
                 elif msvcrt:
                     handle.seek(0); msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
 
+    @contextmanager
+    def inventory_lock(self):
+        """Serialise listing edits with reservations across the related JSON files."""
+        with self._thread_lock, self._file_lock("inventory"):
+            yield
+
     def read(self, name, default):
         path = self.data_dir / f'{name}.json'
         with self._thread_lock, self._file_lock(name):

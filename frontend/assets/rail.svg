@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330">
+ <defs>
+  <linearGradient id="haze"><stop stop-color="#1646A0"/><stop offset="1" stop-color="#1646A0" stop-opacity="0"/></linearGradient>
+  <pattern id="windows" width="54" height="36" patternUnits="userSpaceOnUse"><rect y="5" width="46" height="26" rx="5" fill="#101828"/></pattern>
+ </defs>
+ <circle cx="655" cy="106" r="70" fill="#FFC928"/>
+ <path fill="#FFF9F0" opacity=".32" d="M0 172 224 65 396 159 555 82 720 163 880 35V330H0Z"/>
+ <path fill="#101828" opacity=".52" d="M0 120 263 190 445 108 575 169 732 93 880 162V330H0Z"/>
+ <path fill="#101828" d="M0 244H880V330H0Z"/>
+ <path fill="#FFF9F0" d="M880 127H504Q448 127 398 172L315 222Q298 242 363 242H880Z"/>
+ <path fill="#101828" d="M470 144H496L446 179H390Q422 154 470 144Z"/>
+ <path fill="#E31E36" d="M880 193H410L318 221H880Z"/>
+ <path fill="url(#windows)" d="M535 144H880V180H535Z"/>
+ <path fill="#FFC928" d="M346 202H395L363 213H320Z"/>
+ <path fill="#667085" d="M0 249H880V254H0Z"/>
+ <path fill="url(#haze)" d="M0 0H425V330H0Z"/>
+</svg>

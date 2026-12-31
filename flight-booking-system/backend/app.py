@@ -57,6 +57,15 @@ def create_app(settings=None):
         source = (FRONTEND / path).read_text(encoding="utf-8")
         meta = ('<meta name="flight-mode" content="api">\n'
                 f'<meta name="csrf-token" content="{csrf()}">')
+        if app.config.get("UNIFIED"):
+            meta += '<meta name="heytap-unified" content="true">'
+            if path == "index.html":
+                meta += '<link rel="stylesheet" href="/platform/css/platform.css">'
+                meta += '<link rel="stylesheet" href="/platform/css/home.css">'
+                source = source.replace("HeyTap | Book flights", "HeyTap | Travel and events").replace(
+                    "Loading flights", "Loading HeyTap")
+            else:
+                meta += '<link rel="stylesheet" href="/platform/css/admin.css">'
         if setup:
             meta += '<meta name="admin-setup" content="local">'
         return source.replace("</head>", meta + "\n</head>")
@@ -76,10 +85,20 @@ def create_app(settings=None):
 
     @app.get("/pages/admin/<path:name>")
     def admin_page(name):
+        sections = app.config.get("ADMIN_SECTIONS", {})
+        service, _, filename = name.partition("/")
+        if filename.endswith(".html") and filename[:-5] in sections.get(service, ()):
+            if not is_admin():
+                return redirect("/pages/admin/login.html?view=" + service + "&section=" + filename[:-5])
+            # All service pages use the shared admin shell one directory deeper.
+            return page("pages/admin/dashboard.html").replace('../../', '../../../')
         require(name in ("dashboard.html", "flights/airports.html", "flights/airlines.html",
                          "flights/flights.html", "flights/bookings.html", "flights/audit.html"),
                 "Page not found.", 404)
         if not is_admin():
+            view = request.args.get("view")
+            if app.config.get("UNIFIED") and view in ("reservations", "trains", "flights", "events", "support"):
+                return redirect("/pages/admin/login.html?view=" + view)
             return redirect("/pages/admin/login.html")
         return page("pages/admin/" + name)
 

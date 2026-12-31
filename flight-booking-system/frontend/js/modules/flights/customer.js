@@ -11,8 +11,10 @@ import {saved,updateBadge} from './watches.js'
 const main=$('#main')
 const state={legs:[],passengers:[],selections:[]}
 let db
-const page=()=>location.hash.slice(1).split('/')[0]||'search'
+const page=()=>location.hash.slice(1).split('/')[0]||(platform?'home':'search')
 const destinations={search:'Book flights',saved:'Tracked fares',outbound:'Outbound flights',inbound:'Second flight',third:'Third flight',fourth:'Fourth flight',travellers:'Travellers',seats:'Select seats',review:'Review trip',bookings:'My bookings',trip:'Itinerary'}
+const platform=$('meta[name="heytap-unified"]')?await import('/platform/js/app.js'):null
+platform?.setup(destinations)
 for(const el of document.querySelectorAll('[data-icon]'))el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon))
 
 function navigate(name){
@@ -30,12 +32,27 @@ let revision=0
 async function render(scroll=true,reload=true){
   const current=++revision
   try{
+    if(platform){
+      const view=await platform.load(page(),()=>render(false))
+      if(current!==revision)return
+      if(view){
+        view()
+        if(scroll){main.focus({preventScroll:true});window.scrollTo(0,0)}
+        return
+      }
+    }
     if(!db||reload){
       const snapshot=await catalogue()
       if(current!==revision)return
       db=snapshot
     }
     const step=page()
+    if(platform&&step==='search'&&location.hash.startsWith('#search/')){
+      const id=location.hash.split('/')[1]
+      const flight=db.flights.find(f=>encodeURIComponent(f.id)===id)
+      if(flight)state.q=platform.flightQuery(db,flight)
+      window.history.replaceState(null,'','#search')
+    }
     const history=['bookings','trip'].includes(step)
     if(!history&&step!=='saved')state.q??=initialQuery(db)
     const {q,legs,passengers,selections}=state
@@ -118,6 +135,7 @@ document.addEventListener('click',event=>{
     case 'retry':render();break
     case 'close':dialog.close();break
     case 'help':
+      if(platform)return platform.help()
       modal('Flight booking help',`<h3>Finding flights</h3>
         <p>Search for a city or airport code. Try Delhi to Mumbai tomorrow for multiple departures. The demo includes selected direct routes over two weeks.</p>
         <h3>Flexible plans</h3><p>Explore everywhere compares one-way fares by destination. Use the fare calendar to find lower prices. Tracked fares shows changes in the app when you return.</p>

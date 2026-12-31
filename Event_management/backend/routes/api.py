@@ -1,11 +1,11 @@
 from flask import Blueprint, current_app, jsonify, request, session
 from uuid import uuid4
 from datetime import datetime, timezone
-from backend.services.catalog import all_items
-from backend.services.auth_service import AuthService
-from backend.services.booking_service import BookingService, SeatConflict
-from backend.models.validation import timestamp
-from backend.utils.audit import record_audit
+from ..services.catalog import all_items
+from ..services.auth_service import AuthService
+from ..services.booking_service import BookingService, SeatConflict
+from ..models.validation import timestamp
+from ..utils.audit import record_audit
 
 api = Blueprint('api', __name__, url_prefix='/api')
 
@@ -75,9 +75,10 @@ def availability(item_id):
 
 @api.get('/bookings')
 def bookings():
-    # No customer accounts: show individual registration records to the local branch operator.
+    user, error = require_user()
+    if error: return error
     rows = current_app.extensions['store'].read('bookings', [])
-    return jsonify(rows)
+    return jsonify([b for b in rows if b['user_id'] == user['id']])
 
 @api.post('/bookings')
 def create_booking():
@@ -88,12 +89,12 @@ def create_booking():
     if not item: return jsonify({'message':'The selected event could not be found.'}), 404
     data['submissionKey'] = request.headers.get('Idempotency-Key') or data.get('submissionKey')
     if not data['submissionKey']: return jsonify({'message':'Booking submission key is missing. Reopen the form and try again.'}), 400
-    guest = {'id':'individual-customer','name':data.get('travellerName',''),'email':data.get('email',''),'role':'customer'}
+    guest = current_user() or {'id':session.setdefault('guest_id', str(uuid4())),'name':data.get('travellerName',''),'email':data.get('email',''),'role':'customer'}
     try:
         booking, created = services()[2].create(guest, data, item)
         if created:
             store = current_app.extensions['store']
-            record_audit(store, 'individual-customer', 'booking_created', booking['reference'])
+            record_audit(store, guest['id'], 'booking_created', booking['reference'])
         return jsonify({'booking':booking,'duplicateSubmission':not created}), (201 if created else 200)
     except SeatConflict as e: return jsonify({'message':str(e)}), 409
     except ValueError as e: return jsonify({'message':str(e)}), 400
@@ -127,7 +128,7 @@ def notifications():
 def create_support_ticket():
     user, error = require_user()
     if error: return error
-    from backend.models.validation import clean_text
+    from ..models.validation import clean_text
     data = request.get_json(silent=True) or {}
     if not isinstance(data, dict): return jsonify({'message':'Invalid support request.'}), 400
     try:
@@ -168,22 +169,11 @@ def branch_events():
 
 @api.post('/branch/events')
 def create_branch_event():
-    from backend.models.validation import clean_text
+    from ..services.publish import publish_event
     data = request.get_json(silent=True) or {}
     if not isinstance(data, dict): return jsonify({'message':'Invalid event details.'}), 400
     try:
-        title = clean_text(data.get('title'), 'Event title', 140)
-        venue = clean_text(data.get('venue'), 'Venue', 160)
-        date = clean_text(data.get('date'), 'Event date', 20)
-        try: datetime.strptime(date, '%Y-%m-%d')
-        except ValueError: raise ValueError('Choose a valid event date.')
-        description = clean_text(data.get('description') or 'Event organised by the HeyTap branch.', 'Description', 1000)
-        price = int(data.get('price', 0))
-        if price < 0 or price > 10000000: raise ValueError('Enter a valid ticket price.')
-        seat_map = bool(data.get('seatMap'))
-        item = {'id':'evt-'+uuid4().hex[:10], 'category':'events', 'title':title, 'subtitle':'Event · '+venue, 'venue':venue, 'date':date, 'price':price, 'unit':'per seat' if seat_map else 'per pass', 'tag':'HeyTap event', 'description':description, 'seat_map':seat_map, 'branch_created':True}
-        current_app.extensions['store'].update('catalog', all_items(), lambda rows: rows.append(item))
-        record_audit(current_app.extensions['store'], 'heytap-branch', 'branch_event_created', item['id'])
+        item = publish_event(current_app.extensions['store'], data, 'heytap-branch')
         return jsonify({'event':item,'message':'Event published on HeyTap.'}), 201
     except (ValueError, TypeError) as e: return jsonify({'message':str(e) or 'Invalid event details.'}), 400
 

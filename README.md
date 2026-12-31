@@ -4,6 +4,8 @@
 
 ### Book. Manage. Experience.
 
+[Run the unified demo](#11-getting-started) for flights, trains, events and shared booking management. The other categories below are planned.
+
 HeyTap is a unified booking and management platform designed to bring travel, transportation, entertainment, and accommodation services together in one convenient digital experience.
 
 From booking flights and buses to discovering events, movies, trains, and hotels, HeyTap aims to simplify how people discover, book, and manage their experiences.
@@ -335,55 +337,60 @@ Before introducing a new framework, database, external service, payment provider
 
 ## 11. Getting Started
 
-### Prerequisites
+Run the unified demo from the **HeyTap repository root**. It uses Python 3.11+, Flask and the Python standard library. The flight scheduler needs an IANA timezone database. See the [flight setup notes](flight-booking-system/README.md) for Windows configuration.
 
-- Python 3
-- pip
-- A modern web browser
-- A code editor
-
-### Installation
-
-Clone the project:
-
-```bash
-git clone <repository-url>
-cd heytap
-```
-
-Create a virtual environment:
-
-```bash
-python -m venv venv
-```
-
-Activate it on Windows:
+For a fresh checkout, run these PowerShell commands once.
 
 ```powershell
-venv\Scripts\activate
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Activate it on macOS/Linux:
+Start the single local server.
 
-```bash
-source venv/bin/activate
+```powershell
+.\.venv\Scripts\python.exe -m backend.app
 ```
 
-Install dependencies:
+With an existing flight environment, the equivalent command from the repository root is `.\flight-booking-system\.venv\Scripts\python.exe -m backend.app`. On macOS or Linux, activate your environment and use `python -m backend.app`.
 
-```bash
-pip install -r requirements.txt
-```
+- [Home](http://127.0.0.1:5050/) opens the customer homepage. Search for a city, train or event. Suggestions include available economy flights, tomorrow's trains and upcoming events. Select a featured card to open that route or listing.
+- [Flights](http://127.0.0.1:5050/#search) opens the flight search form. Try Delhi to Mumbai tomorrow, or use the fare calendar.
+- [Trains](http://127.0.0.1:5050/#trains) lists the original seven routes from New Delhi and any services published in the admin dashboard. Choose an available class for one to six passengers.
+- [Events](http://127.0.0.1:5050/#events) supports numbered seats and general admission passes.
+- [My bookings](http://127.0.0.1:5050/#bookings) shows all three services. Open a flight itinerary to print it or cancel a leg. Cancel pending train and event requests from the list.
+- [Admin](http://127.0.0.1:5050/pages/admin/dashboard.html) uses the existing flight administrator. On a new installation the first local visitor can create that account. The overview shows booking counts across all services and the total value of confirmed demo bookings. Each flight leg counts as one reservation.
 
-Start the Flask application:
+### Contact and booking help
 
-```bash
-python backend/app.py
-```
+The homepage includes a Contact us panel, booking FAQs and a footer with help, privacy information and booking terms. Phone, email, support hours and office address are labeled examples by default. Example phone and email details cannot be used to call or send mail.
 
-Open the frontend through the configured local development server or the application's configured Flask route.
+**Message support** saves a request in the local JSON store and displays a reference. Use fictional details and leave out sensitive information. This demo does not send emails.
 
-The exact launch command and configuration should be updated to match the implemented application structure.
+### Admin workspace
+
+- [Support](http://127.0.0.1:5050/pages/admin/dashboard.html?view=support) lets an administrator search, resolve and reopen local requests. Choose **Edit contact details** to publish a phone number, email, hours and office address. Blank fields revert to the labeled examples. Reload the customer page to see the changes.
+
+- [Reservations](http://127.0.0.1:5050/pages/admin/dashboard.html?view=reservations) lets you search by name, route or reference and filter by service, status and travel or event date. Export CSV includes every matching row across pages. Open **View** to review status history, confirm a pending booking or cancel with a reason.
+- [Flights](http://127.0.0.1:5050/pages/admin/dashboard.html?view=flights) retains the flight dashboard, schedules, bookings, airports, airlines and audit log.
+- [Train dashboard](http://127.0.0.1:5050/pages/admin/trains/dashboard.html) shows departures and class availability by date. Use **Train tools** to open [Schedules](http://127.0.0.1:5050/pages/admin/trains/schedules.html), [Train bookings](http://127.0.0.1:5050/pages/admin/trains/bookings.html), [Stations](http://127.0.0.1:5050/pages/admin/trains/stations.html) and the [Train audit log](http://127.0.0.1:5050/pages/admin/trains/audit.html). New trains start from New Delhi with one travel class. Edit existing class fares and capacities in Schedules.
+- [Event dashboard](http://127.0.0.1:5050/pages/admin/events/dashboard.html) shows upcoming events and registrations. Use **Event tools** to open [Event listings](http://127.0.0.1:5050/pages/admin/events/events.html), [Registrations](http://127.0.0.1:5050/pages/admin/events/bookings.html), [Venues](http://127.0.0.1:5050/pages/admin/events/venues.html) and the [Event audit log](http://127.0.0.1:5050/pages/admin/events/audit.html). Publish general admission events or use a 96-seat map. Open an event title to view occupancy.
+
+Both directories link to the listings at each location. Pause sales to remove a listing from customer searches while retaining existing bookings. Resume sales when ready. Active train bookings lock schedule changes and set a minimum capacity. An event with registrations keeps its original name, date and venue. New prices only apply to future purchases.
+
+The old `/#manage` bookmark opens Reservations. Customer and admin pages share the same reservation records. Pending and confirmed reservations hold inventory. Cancellations release it.
+
+Use fictional data. The demo issues simulated flight confirmations. Train and event requests start as pending until reviewed or cancelled. No live provider or payment service is connected.
+
+### Accounts and storage
+
+Sign in before booking to access the same reservations from other browsers. Guest bookings stay with the browser cookie and reappear after customer sign-out. Administrator access is separate from customer sign-in.
+
+The root factory mounts the flight app and the blueprints in `backend/routes/`. The integrated pages share the flight shell and design tokens with the service modules under `frontend/js/`. Keep the original module directories in place.
+
+The flight store, administrator and signing key remain under `flight-booking-system/backend/storage/`. The shared app reads the train timetable and seeds its event catalogue from the existing project files. Customer accounts, new train and event reservations, and published events use ignored JSON files under `backend/storage/data/` and `backend/storage/backups/`. Old standalone train and event demo records stay separate because their shared demo IDs cannot establish ownership. The standalone launchers are for local module development.
+
+Run the integration tests with `python -m unittest discover -s tests -v` from the repository root. They use temporary stores.
 
 ## 12. Quality Assurance
 

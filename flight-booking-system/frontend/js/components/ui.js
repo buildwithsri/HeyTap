@@ -1,5 +1,12 @@
 import {esc,title} from '../utils/format.js'
 const paths={
+ phone:'M7 3H4q-2 0-1 5a17 17 0 0 0 13 13q5 1 5-1v-4l-5-2-2 2q-4-2-6-6l2-2z',
+ mail:'M3 5h18v14H3zM3 6l9 7 9-7',
+ message:'M4 4h16v13H9l-5 4zM8 9h8M8 12h5',
+
+ trains:'M5 16V6q0-3 3-3h8q3 0 3 3v10q0 2-2 2H7q-2 0-2-2ZM5 11h14M8 15h.1M16 15h.1M8 18l-3 4m11-4 3 4M8 6h8',
+ events:'M9 17V5l12-3v12M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M9 9l12-3',
+ user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2q0-4 8-4t8 4v2Z',
  globe:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2C6 7 6 17 12 22C18 17 18 7 12 2Z',
  speed:'M3 18a10 10 0 1 1 18 0ZM12 15l5-6',
  star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
@@ -44,7 +51,7 @@ export function modal(heading,content,submit,callback,danger=false){
  form.onsubmit=async e=>{
    e.preventDefault()
    if(!callback||form.inert)return
-   const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]))
+   const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,form.elements.namedItem(k)?.type==='password'?v:v.trim()]))
    form.inert=true
    try{
      if(Object.values(data).includes('')) throw Error('Fill in all required fields.')

@@ -1,0 +1,142 @@
+.admin-platform nav small{margin-block:var(--xl) var(--s)}
+.admin-platform nav a{height:44px}
+.admin-platform .finder{color:var(--muted);font-weight:500}
+.admin-platform .top .plain{flex:none}
+.desk .actions a,.desk .heading a,.desk .service-name,.desk .service-link,.desk .class-list,.desk-hero,.desk .inventory-row{display:flex;align-items:center;gap:var(--s)}
+.desk-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:start;gap:var(--m);padding:var(--xxl);border-radius:var(--card);color:white;
+ background:radial-gradient(ellipse 45% 150% at 83% 20%,#ffffff17 0 48%,transparent 48.4% 64%,#ffffff0c 64.4% 80%,transparent 80.4%),linear-gradient(116deg,var(--hover),var(--blue) 68%,#305fb8)}
+.desk-hero h1{margin-bottom:var(--s)}
+.desk-hero .actions{gap:var(--m)}
+.desk-hero .light:hover{color:var(--blue)}
+.desk-hero .outline:hover{color:var(--white)}
+.route-art{position:absolute;width:min(47%,510px);height:100%;right:1%;top:0;z-index:-1;color:var(--white)}
+.route-art>svg{position:absolute;inset:0;width:100%;height:100%;opacity:.6}
+.route-art .tile{position:absolute;width:64px;height:64px;box-shadow:0 10px 28px #10182835;border-radius:20px;transform:rotate(-9deg);background:var(--white)}
+.route-art .tile .icon{height:32px;width:32px}
+.route-art .flights{left:13%;top:24%;color:var(--blue)}
+.route-art .trains{left:47%;bottom:25%;transform:rotate(8deg);background:var(--yellow);color:var(--ink)}
+.route-art .events{right:9%;top:27%;background:var(--red);color:var(--white)}
+.desk-metrics,.service-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.service-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.desk-metrics a{display:grid;align-items:center;gap:var(--s) var(--m);grid-template-columns:auto minmax(0,1fr);padding:var(--gap);color:var(--muted);font:500 var(--font-size-body-md) var(--font-family-secondary)}
+.desk-metrics strong{grid-column:1/-1;color:var(--ink);font:700 clamp(22px,2vw,32px) var(--font-family-primary);letter-spacing:-.045em;overflow-wrap:anywhere}
+.desk-metrics .bookings,.service-link .flights{--tone:var(--blue)}
+.desk-metrics .audit,.service-link .trains{--tone:var(--warning);background:var(--ivory)}
+.desk-metrics .check{--tone:var(--success)}
+.service-link .events{--tone:var(--red)}
+.desk .service-link{color:var(--ink);padding:var(--gap);gap:var(--l)}
+.service-link .tile{width:46px;height:46px;border-radius:14px;flex:none}
+.service-link>.icon{margin-left:auto;color:var(--blue)}
+.service-link small,.inventory-row small,.booking-title small{margin-top:var(--xs)}
+.service-link:hover,.desk-metrics a:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:var(--shadow)}
+.desk .inventory-row{padding:var(--gap);border-top:1px solid var(--line);gap:var(--xl);justify-content:space-between}
+.inventory-row>div:first-child{flex:1;overflow-wrap:anywhere}
+.inventory-row>a{min-width:120px;text-align:right}
+.inventory-row .class-list{gap:var(--xl);flex-wrap:wrap;font-weight:600}
+.inventory-row .icon{width:16px}
+.desk .service-name .icon{color:var(--blue)}
+.desk .booking-title{white-space:normal;min-width:116px;max-width:280px;overflow-wrap:anywhere}
+.desk .scroll{border-bottom:none}
+.desk #scope:not(:empty){padding:0 var(--gap) var(--m)}
+.admin-platform .week{display:flex;gap:var(--m);flex-wrap:wrap;padding:var(--l);margin:0;border:1px solid var(--line);border-radius:var(--radius)}
+.week label{display:flex;align-items:center;gap:var(--xs)}
+.week input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+.admin-platform .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.admin-platform .fields label{min-width:0}
+.admin-platform .fields :is(input,select){width:100%}
+@media(max-width:1200px){
+ .desk-metrics a,.desk .service-link{padding:var(--l);gap:var(--s)}
+ .desk .service-link>.icon{display:none}
+ .desk-metrics a{font-size:var(--font-size-caption)}
+ .desk .class-list{gap:var(--m)}
+}
+@media(max-width:880px){
+ .desk-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .desk .service-link{display:grid}
+ .route-art{width:40%}
+ .route-art .tile{width:46px;height:46px;border-radius:14px}
+ .route-art .tile .icon{width:24px;height:24px}
+ .desk .inventory-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--m)}
+ .inventory-row>a{grid-area:1/2;min-width:0}
+ .inventory-row .class-list{grid-column:1/-1}
+}
+@media(max-width:720px){
+ .desk-hero{padding:var(--xl)}
+ .desk-hero h1{font-size:var(--font-size-heading-lg)}
+ .route-art{height:65%;width:36%}
+ .route-art .tile{width:36px;height:36px;border-radius:10px}
+ .route-art .flights{left:6%}
+ .route-art .trains{left:37%;bottom:14%}
+ .route-art .events{right:7%}
+ .service-cards,.desk-metrics{gap:var(--s)}
+ .desk .service-link{padding:var(--m)}
+ .desk .booking-title{min-width:0}
+ .admin-platform .fields{grid-template-columns:minmax(0,1fr)}
+ .desk .inventory-row{font-size:var(--font-size-caption)}
+ .desk .inventory-row h3{font-size:var(--font-size-body-lg)}
+}
+@media(max-width:540px){
+ .desk-metrics a{padding:var(--m);gap:var(--s);grid-template-columns:1fr}
+ .desk-metrics .tile{display:none}
+ .desk-hero{padding:var(--l)}
+ .desk-hero .today{font-size:var(--font-size-caption)}
+ .desk-hero .actions{gap:var(--s)}
+ .desk-hero .actions a{font-size:var(--font-size-caption);padding:0 var(--m);gap:var(--xs)}
+ .route-art{top:6%;width:28%;height:50%}
+ .route-art .tile{width:28px;height:28px;border-radius:9px}
+ .route-art .tile .icon{width:17px;height:17px}
+ .desk .service-link{padding:var(--s);gap:var(--s)}
+ .service-link .tile{width:34px;height:34px;border-radius:10px}
+ .service-link h2{font-size:var(--font-size-body-lg)}
+ .admin-platform .top .demo{display:none}
+}
+@media(max-width:395px){
+ .route-art{display:none}
+ .desk-hero .actions a{padding:0 var(--s)}
+ .desk-hero .actions .icon{display:none}
+ .desk-metrics strong{font-size:var(--font-size-heading-md)}
+}
+
+.admin-platform nav small{margin-block:var(--l) var(--s)}
+.admin-platform nav a{margin-bottom:2px}
+.service-hero.trains{background:linear-gradient(90deg,var(--hover),transparent 80%),var(--blue) url(../assets/rail.svg) right bottom/auto 100% no-repeat}
+.service-hero.events{background:linear-gradient(90deg,var(--hover) 5%,var(--blue) 36%,transparent 90%),var(--blue) url(/platform-images/concert.png) center 52%/cover}
+.service-hero .primary{background:white;color:var(--blue)}
+.service-hero .primary:hover{background:var(--tint)}
+.service-hero .outline{background:rgb(16 24 40 / 35%)}
+.service-hero .outline:hover{background:var(--blue)}
+.desk .service-day{padding:0 var(--gap) var(--l);display:flex}
+.desk .inventory-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--m);padding-block:var(--l)}
+.desk .inventory-row>a{grid-area:1/2;min-width:0}
+.desk .inventory-row .class-list{grid-column:1/-1}
+.desk .overview{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}
+.desk .donut .empty-ring{--tone:var(--grey)}
+.record-name{font-weight:700;text-align:left;justify-content:flex-start;overflow-wrap:anywhere;white-space:normal}
+.desk td{white-space:normal;overflow-wrap:anywhere}
+.desk td .record-name{max-width:280px}
+.desk td .icon{height:16px;width:16px}
+.desk td .actions{gap:var(--s)}
+.audit-detail{max-width:345px;white-space:normal;overflow-wrap:anywhere}
+.audience{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.audience span{font-size:12px;text-align:center;line-height:30px;border-radius:5px;background:var(--grey)}
+.audience .taken{color:var(--white);background:var(--blue)}
+@media(max-width:880px){
+ .desk .overview{grid-template-columns:minmax(0,1fr)}
+ .service-hero.trains{background-size:cover,75% auto}
+}
+@media(max-width:720px){
+ .desk .record-name{min-height:32px}
+ .admin-platform .crumb{min-width:0;flex:1}
+ .desk td .record-name{text-align:right}
+ .service-hero.trains{background-size:cover,auto 76%}
+ .desk-hero.service-hero .actions{flex-wrap:wrap}
+}
+@media(max-width:500px){
+ .audience{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .desk .inventory-row{column-gap:var(--s)}
+ .desk .inventory-row>a{font-size:var(--font-size-caption)}
+ .service-hero.trains{background-position:center,right top;background-size:cover,63% auto}
+ .desk-hero.service-hero .actions{gap:var(--s);margin-top:var(--s)}
+ .desk-hero.service-hero .actions a,.desk-hero.service-hero .actions button{font-size:var(--font-size-caption);padding:0 var(--s)}
+ .desk-hero.service-hero .actions .icon{display:none}
+}
