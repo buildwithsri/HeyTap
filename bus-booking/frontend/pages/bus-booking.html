@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bus Booking | HeyTap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/bus-booking.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html">Hey<span>Tap</span></a><nav><a href="../index.html">Home</a><a class="active" href="bus-booking.html">Buses</a><a href="#my-bookings">My bookings</a></nav></header>
+<main>
+  <section class="hero"><div><p class="eyebrow">TRAVEL YOUR WAY</p><h1>Your next journey<br>starts here.</h1><p>Compare bus services, choose your seat and plan your trip with HeyTap.</p></div><div class="hero-mark" aria-hidden="true">↗</div></section>
+  <section class="search-card" aria-label="Search buses">
+    <form id="search-form" class="search-grid">
+      <label>From<select id="source" required><option value="">Select city</option><option>Kochi</option><option>Bengaluru</option></select></label>
+      <label>To<select id="destination" required><option value="">Select city</option><option>Bengaluru</option><option>Thiruvananthapuram</option><option>Chennai</option></select></label>
+      <label>Journey date<input id="journey-date" type="date" required></label>
+      <label>Bus type<select id="bus-type"><option value="all">All buses</option><option value="AC">AC</option><option value="Non-AC">Non-AC</option><option value="Sleeper">Sleeper</option><option value="Seater">Seater</option></select></label>
+      <button class="primary search-button" type="submit">Search buses</button>
+    </form>
+  </section>
+  <section id="results-section" class="section" hidden><div class="section-heading"><div><p class="eyebrow">YOUR OPTIONS</p><h2>Available buses</h2></div><span id="result-count" class="muted"></span></div><div id="bus-results" class="bus-list"></div></section>
+  <section id="booking-panel" class="section booking-panel" hidden>
+    <div class="section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Select your seats</h2></div><span id="selected-bus-label" class="muted"></span></div>
+    <div class="booking-layout"><div class="seat-card"><div class="driver">FRONT · DRIVER</div><div id="seat-map" class="seat-map"></div><div class="seat-legend"><span><i class="seat available"></i> Available</span><span><i class="seat selected"></i> Selected</span><span><i class="seat unavailable"></i> Unavailable</span></div></div>
+      <form id="passenger-form" class="passenger-card"><h3>Passenger details</h3><label>Full name<input id="passenger-name" maxlength="100" required placeholder="Passenger name"></label><label>Email address<input id="passenger-email" type="email" maxlength="254" required placeholder="name@example.com"></label><label>Phone number<input id="passenger-phone" type="tel" inputmode="numeric" pattern="[0-9]{8,15}" required placeholder="Digits only"></label><div class="fare-row"><span id="seat-summary">No seats selected</span><strong id="total-fare">₹0</strong></div><button class="primary" type="submit">Review booking</button><p class="small muted">Demo booking only. No payment is collected and no live operator inventory is connected.</p></form></div>
+  </section>
+  <section id="review-panel" class="section review-panel" hidden><h2>Review your booking</h2><div id="review-details"></div><button id="confirm-booking" class="primary">Submit booking request</button> <button id="edit-booking" class="secondary">Edit details</button></section>
+  <section id="confirmation" class="section confirmation" hidden aria-live="polite"></section>
+  <section id="my-bookings" class="section"><div class="section-heading"><div><p class="eyebrow">YOUR TRIPS</p><h2>Find a booking</h2></div></div><form id="lookup-form" class="lookup-form"><label>Email used for booking<input id="lookup-email" type="email" required placeholder="name@example.com"></label><button class="secondary" type="submit">View bookings</button></form><div id="booking-history" class="booking-history"></div></section>
+</main>
+<footer>© HeyTap · Book. Manage. Experience.</footer>
+<script src="../js/bus-booking.js"></script>
+</body></html>
